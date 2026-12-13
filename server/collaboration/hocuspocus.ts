@@ -1,6 +1,7 @@
 import { Server } from '@hocuspocus/server';
 import { Database } from '@hocuspocus/extension-database';
 import { Redis } from '@hocuspocus/extension-redis';
+import IORedis from 'ioredis';
 import { pool } from '../db/pool';
 
 export function buildHocuspocusServer() {
@@ -36,7 +37,9 @@ export function buildHocuspocusServer() {
   if (redisUrl) {
     extensions.push(
       new Redis({
-        url: redisUrl,
+        host: '',
+        port: 0,
+        createClient: () => new IORedis(redisUrl, { maxRetriesPerRequest: null }),
       })
     );
   }
